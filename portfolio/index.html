@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaibhav Lohchab Portfolio</title>
+<meta name="description" content="Vaibhav Lohchab — Data Science &amp; AI undergraduate building explainable machine learning systems. Delhi NCR.">
+<meta name="theme-color" content="#31929A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Near-black ground, single teal signal, mono for every control. Centered column, cards on a rail. */
+:root{color-scheme:dark;--bg:#0B0B0C;--surface:#131315;--surface2:#1A1A1D;--line:#28282C;--line2:#3A3A40;--text:#EDEDEF;--muted:#9A9AA4;--teal:#31929A;--teal-lift:#45B7C0;
+--display:"Sora","Trebuchet MS",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,sans-serif;--mono:"IBM Plex Mono","Noto Sans Devanagari",ui-monospace,monospace;--wrap:1120px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;text-wrap:balance;margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--teal-lift);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+section{padding:84px 0;scroll-margin-top:110px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.h2{font-family:var(--display);font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;text-align:center;margin:0 0 10px}
+.sub{color:var(--muted);text-align:center;max-width:58ch;margin:0 auto 40px}
+[data-lang="en"] .hi,[data-lang="hi"] .en{display:none}
+.reveal{opacity:1}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="en">
+
+<style>
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.02em;text-decoration:none;color:var(--text);margin-right:auto}
+.topnav{display:flex;gap:22px;font-family:var(--mono);font-size:.84rem}
+.topnav a{color:var(--muted);text-decoration:none}
+.topnav a:hover{color:var(--text)}
+.lang{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--teal);color:#06181A}
+.anchorbar{position:sticky;top:60px;z-index:30;background:rgba(11,11,12,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.anchorbar::-webkit-scrollbar{display:none}
+.anchorbar .wrap{display:flex;gap:20px;min-height:44px;align-items:center;font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.anchorbar a{color:var(--muted);text-decoration:none}
+.anchorbar a:hover,.anchorbar a[aria-current="true"]{color:var(--teal)}
+@media (max-width:860px){.topnav{display:none}}
+</style>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#top">Vaibhav</a>
+  <nav class="topnav">
+    <a href="#about"><span class="en">About</span><span class="hi">परिचय</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="hi">प्रोजेक्ट्स</span></a>
+    <a href="#experience"><span class="en">Experience</span><span class="hi">अनुभव</span></a>
+    <a href="#certificates"><span class="en">Certificates</span><span class="hi">प्रमाणपत्र</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="langEn" aria-pressed="true">EN</button>
+    <button type="button" id="langHi" aria-pressed="false">HI</button>
+  </div>
+</div></header>
+
+<nav class="anchorbar"><div class="wrap">
+  <a href="#top"><span class="en">Top</span><span class="hi">शुरू</span></a>
+  <a href="#about"><span class="en">About</span><span class="hi">परिचय</span></a>
+  <a href="#skills"><span class="en">Skills</span><span class="hi">कौशल</span></a>
+  <a href="#projects"><span class="en">Projects</span><span class="hi">प्रोजेक्ट्स</span></a>
+  <a href="#experience"><span class="en">Experience</span><span class="hi">अनुभव</span></a>
+  <a href="#certificates"><span class="en">Certificates</span><span class="hi">प्रमाणपत्र</span></a>
+  <a href="#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a>
+</div></nav>
+
+<style>
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px}
+.rail button{width:2px;height:22px;border:0;padding:0;background:var(--line2);border-radius:2px;cursor:pointer;transition:background .25s,height .25s}
+.rail button[aria-current="true"]{background:var(--teal);height:34px}
+.rail button:hover{background:var(--teal-lift)}
+@media (max-width:1180px){.rail{display:none}}
+</style>
+<div class="rail" id="rail" aria-hidden="true"></div>
+
+<style>
+.hero{padding:70px 0 20px}
+.herocard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,5vw,52px)}
+.herotop{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.herotop h1{font-size:clamp(2.4rem,7vw,3.9rem);letter-spacing:-.035em}
+.iconrow{display:flex;flex-wrap:wrap;gap:9px}
+.ico{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 13px;border:1px solid var(--line2);border-radius:11px;background:var(--surface2);color:var(--text);text-decoration:none;font-family:var(--mono);font-size:.78rem}
+.ico:hover{border-color:var(--teal);color:var(--teal)}
+.ico svg{width:17px;height:17px;flex:none}
+.loc{display:flex;align-items:center;gap:7px;color:var(--muted);font-family:var(--mono);font-size:.82rem;margin:0 0 24px}
+.loc svg{width:15px;height:15px;color:var(--teal)}
+.bio{color:var(--muted);max-width:68ch;margin:0 0 16px}
+.bio strong{color:var(--text);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
+.stats div{background:var(--surface2);padding:16px}
+.stats b{display:block;font-family:var(--mono);font-size:1.4rem;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.25}
+.stats span{font-size:.78rem;color:var(--muted);line-height:1.4;display:block}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main id="top" class="hero"><div class="wrap">
+  <div class="herocard reveal">
+    <div class="herotop">
+      <h1>Vaibhav Lohchab</h1>
+      <div class="iconrow">
+        <a class="ico" href="https://github.com/Vaibhav007-star" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub</a>
+        <a class="ico" href="https://www.linkedin.com/in/vaibhav-lohchab-vl/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.78c0-1.38-.03-3.15-1.98-3.15-1.98 0-2.29 1.5-2.29 3.05V21h-4V9z"/></svg>LinkedIn</a>
+        <a class="ico" href="mailto:vaibhavlohchab1@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a class="ico" href="assets/Vaibhav_Lohchab_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Resume</a>
+      </div>
+    </div>
+    <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="en">Dwarka, New Delhi, India</span><span class="hi">द्वारका, नई दिल्ली, भारत</span></p>
+    <p class="bio"><span class="en">I am a <strong>B.Sc. Data Science &amp; Artificial Intelligence</strong> student at Christ (Deemed to be University), Delhi NCR, graduating in 2027. I work with Python, machine learning and modern AI tools to turn raw data into something people can actually use — predictive models, dashboards and applications that answer a real question.</span><span class="hi">मैं क्राइस्ट (डीम्ड टू बी यूनिवर्सिटी), दिल्ली NCR से <strong>B.Sc. डेटा साइंस और आर्टिफ़िशियल इंटेलिजेंस</strong> कर रहा हूँ और 2027 में स्नातक हो जाऊँगा। मैं Python, मशीन लर्निंग और आधुनिक AI टूल्स की मदद से कच्चे डेटा को ऐसी चीज़ में बदलता हूँ जिसे लोग सच में इस्तेमाल कर सकें — प्रेडिक्टिव मॉडल, डैशबोर्ड और ऐसे ऐप्लिकेशन जो किसी असली सवाल का जवाब दें।</span></p>
+    <p class="bio"><span class="en">Across two internships and <strong>50+ Data Science &amp; AI repositories</strong> on GitHub I have worked on healthcare risk prediction, medical imaging, fraud detection, computer vision, RAG and multi-agent systems. What I care about most is building models that are both accurate and easy to explain to the people who have to act on them. Currently looking for a <strong>paid 3+ month Data Science, AI or Analytics internship in Delhi NCR</strong>.</span><span class="hi">दो इंटर्नशिप और GitHub पर <strong>50+ डेटा साइंस व AI प्रोजेक्ट्स</strong> में मैंने हेल्थकेयर रिस्क प्रेडिक्शन, मेडिकल इमेजिंग, फ़्रॉड डिटेक्शन, कंप्यूटर विज़न, RAG और मल्टी-एजेंट सिस्टम्स पर काम किया है। मेरे लिए सबसे अहम यह है कि मॉडल सटीक भी हों और उन लोगों को आसानी से समझाए भी जा सकें जिन्हें उन पर फ़ैसला लेना है। फ़िलहाल मैं <strong>दिल्ली NCR में 3+ महीने की सवेतन डेटा साइंस, AI या एनालिटिक्स इंटर्नशिप</strong> की तलाश में हूँ।</span></p>
+    <div class="stats">
+      <div><b>2</b><span class="en">data internships</span><span class="hi">डेटा इंटर्नशिप</span></div>
+      <div><b>51</b><span class="en">degree &amp; AI projects</span><span class="hi">डिग्री व AI प्रोजेक्ट्स</span></div>
+      <div><b>7</b><span class="en">certifications</span><span class="hi">प्रमाणपत्र</span></div>
+      <div><b>2027</b><span class="en">graduating</span><span class="hi">स्नातक वर्ष</span></div>
+    </div>
+  </div>
+</div></main>
+
+<style>
+.marquee{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marquee .track{display:flex;gap:11px;width:max-content;animation:slide 46s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.chip{font-family:var(--mono);font-size:.84rem;padding:9px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);white-space:nowrap}
+.chip.key{border-color:var(--teal);color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.marquee{mask-image:none;-webkit-mask-image:none}.marquee .track{flex-wrap:wrap;width:auto;justify-content:center}}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:42px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.group h3{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:13px}
+.taglist{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.taglist li{font-size:.83rem;padding:4px 10px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);color:var(--text)}
+</style>
+<section id="skills"><div class="wrap">
+  <h2 class="h2 reveal"><span class="en">What I work with</span><span class="hi">मैं किन चीज़ों पर काम करता हूँ</span></h2>
+  <p class="sub reveal"><span class="en">The stack behind the projects below — not a wish list.</span><span class="hi">नीचे दिए प्रोजेक्ट्स में असल में इस्तेमाल हुई तकनीकें।</span></p>
+</div>
+<div class="marquee reveal" tabindex="0" aria-label="Technology list">
+  <div class="track" id="track"></div>
+</div>
+<div class="wrap">
+  <div class="groups">
+    <div class="group reveal"><h3><span class="en">Programming</span><span class="hi">प्रोग्रामिंग</span></h3><ul class="taglist"><li>Python</li><li>SQL / MySQL</li><li>R</li><li>C</li></ul></div>
+    <div class="group reveal"><h3><span class="en">ML &amp; deep learning</span><span class="hi">ML और डीप लर्निंग</span></h3><ul class="taglist"><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>TensorFlow / Keras</li><li>PyTorch</li><li>OpenCV</li><li>NLTK</li><li>TextBlob</li><li>Transfer learning</li><li>SMOTE</li><li>Cross-validation</li><li>Calibration</li></ul></div>
+    <div class="group reveal"><h3><span class="en">Agentic AI</span><span class="hi">एजेंटिक AI</span></h3><ul class="taglist"><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>FAISS</li><li>Sentence-Transformers</li><li>Groq</li><li>Gemini</li><li>Ollama</li></ul></div>
+    <div class="group reveal"><h3><span class="en">Explainability &amp; evaluation</span><span class="hi">व्याख्या और मूल्यांकन</span></h3><ul class="taglist"><li>SHAP</li><li>Grad-CAM</li><li>ROC-AUC / PR-AUC</li><li>Fairness auditing</li><li>Leakage prevention</li><li>Threshold tuning</li></ul></div>
+    <div class="group reveal"><h3><span class="en">Data &amp; tools</span><span class="hi">डेटा और टूल्स</span></h3><ul class="taglist"><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Streamlit</li><li>FastAPI</li><li>SQLite</li><li>Excel</li><li>Docker</li><li>pytest</li><li>Git</li><li>Jupyter</li><li>Colab</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.card:hover{border-color:var(--line2)}
+.card .kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.card h3{font-size:1.2rem;letter-spacing:-.015em;margin-bottom:12px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.card .tags li{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.card .desc{color:var(--muted);font-size:.94rem;margin:0 0 18px}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.metrics li{font-family:var(--mono);font-size:.74rem;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-left:2px solid var(--teal);border-radius:5px;padding:5px 9px}
+.metrics li b{color:var(--teal);font-weight:600}
+.more{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.more button{font-family:var(--mono);font-size:.78rem;background:transparent;border:1px solid var(--line2);color:var(--text);border-radius:9px;padding:8px 14px;cursor:pointer}
+.more button:hover{border-color:var(--teal);color:var(--teal)}
+.more a{font-family:var(--mono);font-size:.78rem;text-decoration:none}
+.more a:hover{text-decoration:underline}
+.detail{display:none;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.detail[data-open="true"]{display:block}
+.detail ul{margin:0;padding-left:19px;color:var(--muted);font-size:.92rem}
+.detail li{margin-bottom:9px}
+.detail strong{color:var(--text);font-weight:500}
+.detail .note{font-style:italic;font-size:.84rem;margin:12px 0 0;color:var(--muted)}
+.subhead{margin:58px 0 8px;text-align:center}
+.subhead h3{font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;margin-bottom:8px}
+.subhead p{color:var(--muted);max-width:60ch;margin:0 auto 24px;font-size:.95rem}
+.proj-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 26px}
+.proj-filters button{font-family:var(--mono);font-size:.76rem;background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.proj-filters button:hover{border-color:var(--line2);color:var(--text)}
+.proj-filters button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04171A;font-weight:600}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.acard:hover{border-color:var(--line2)}
+.acard .atop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.acard .acat{color:var(--teal)}
+.acard .alang{color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-transform:none;letter-spacing:0}
+.acard h4{font-family:var(--display);font-size:1rem;font-weight:700;line-height:1.25;margin:0}
+.acard p{color:var(--muted);font-size:.86rem;line-height:1.5;margin:0;flex:1}
+.acard .alinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-family:var(--mono);font-size:.74rem}
+.acard .alinks a{text-decoration:none}
+.acard .alinks a:hover{text-decoration:underline}
+.acard .alinks a.demo{color:var(--teal-lift)}
+</style>
+<section id="projects"><div class="wrap">
+  <h2 class="h2 reveal"><span class="en">Projects</span><span class="hi">प्रोजेक्ट्स</span></h2>
+  <p class="sub reveal"><span class="en">Each one runs as an app, not a notebook. Open a card for the method and the numbers.</span><span class="hi">हर प्रोजेक्ट एक चलने वाला ऐप है, सिर्फ़ नोटबुक नहीं। विधि और आँकड़ों के लिए कार्ड खोलें।</span></p>
+  <div class="cards">
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">Healthcare ML</span><span class="hi">हेल्थकेयर ML</span></p>
+      <h3>Hospital Readmission &amp; Patient Risk Predictor</h3>
+      <ul class="tags"><li>LightGBM</li><li>XGBoost</li><li>SHAP</li><li>Streamlit</li><li>Docker</li></ul>
+      <p class="desc"><span class="en">An explainable model for 30-day diabetic readmission on 101,766 real hospital encounters, with a fairness audit and a three-module risk dashboard.</span><span class="hi">1,01,766 वास्तविक हॉस्पिटल रिकॉर्ड पर 30-दिन की डायबिटिक रीएडमिशन का व्याख्या-योग्य मॉडल, फ़ेयरनेस ऑडिट और तीन-मॉड्यूल रिस्क डैशबोर्ड के साथ।</span></p>
+      <ul class="metrics"><li>ROC-AUC <b>0.653</b></li><li>Brier <b>0.079</b></li><li>Recall <b>68.5%</b></li><li>Tests <b>14</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d1" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://github.com/Vaibhav007-star/Hospital-Readmission-Patient-Risk-Predictor" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d1">
+        <ul>
+          <li><span class="en">Used the public UCI Diabetes 130-US Hospitals dataset — <strong>101,766 encounters reduced to 69,987 unique patients</strong> by patient-level deduplication, so no one appears on both sides of a split.</span><span class="hi">UCI Diabetes 130-US Hospitals डेटासेट — मरीज़-स्तर पर डुप्लिकेट हटाकर <strong>1,01,766 रिकॉर्ड से 69,987 अद्वितीय मरीज़</strong>, ताकि कोई भी मरीज़ स्प्लिट के दोनों ओर न आए।</span></li>
+          <li><span class="en">Engineered ICD-9 groupings, prior acute utilisation and medication-complexity features; benchmarked <strong>4 models across 3 imbalance strategies</strong> with 5-fold CV, and found SMOTE <em>reduced</em> ROC-AUC by 0.016–0.021.</span><span class="hi">ICD-9 ग्रुपिंग, पूर्व अस्पताल उपयोग और दवा-जटिलता फ़ीचर बनाए; 5-fold CV के साथ <strong>4 मॉडल × 3 इम्बैलेंस रणनीतियाँ</strong> परखीं, और पाया कि SMOTE ने ROC-AUC 0.016–0.021 तक <em>घटा</em> दिया।</span></li>
+          <li><span class="en">Calibrated LightGBM with a tuned threshold lifted recall from <strong>0.9% to 68.5%</strong> on 13,998 held-out patients.</span><span class="hi">कैलिब्रेटेड LightGBM और ट्यून किए गए थ्रेशोल्ड ने 13,998 होल्ड-आउट मरीज़ों पर रिकॉल <strong>0.9% से 68.5%</strong> तक पहुँचाया।</span></li>
+          <li><span class="en">SHAP explanations plus a fairness audit across race, gender and age; shipped with 14 automated tests and Docker support.</span><span class="hi">SHAP व्याख्या और नस्ल, लिंग व आयु पर फ़ेयरनेस ऑडिट; 14 स्वचालित टेस्ट और Docker सपोर्ट के साथ।</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">Finance · Internship</span><span class="hi">फ़ाइनेंस · इंटर्नशिप</span></p>
+      <h3>Mortgage Credit Risk &amp; Loan Portfolio Analytics</h3>
+      <ul class="tags"><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Streamlit</li></ul>
+      <p class="desc"><span class="en">An end-to-end loan-default pipeline with a four-tab dashboard built during the Sammaan Capital internship.</span><span class="hi">सम्मान कैपिटल इंटर्नशिप के दौरान बनाया गया लोन-डिफ़ॉल्ट पाइपलाइन और चार-टैब डैशबोर्ड।</span></p>
+      <ul class="metrics"><li>ROC-AUC <b>0.804</b></li><li>Recall <b>0.73</b></li><li>Models <b>4</b></li><li>Tabs <b>4</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d2" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://github.com/Vaibhav007-star/mortgage_credit_risk_project" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d2">
+        <ul>
+          <li><span class="en">EDA, feature engineering, training and evaluation on a <strong>5,970-loan synthetic dataset</strong>, comparing Logistic Regression, Random Forest, XGBoost and an MLP with SMOTE across 6 metrics.</span><span class="hi"><strong>5,970 लोन के सिंथेटिक डेटासेट</strong> पर EDA, फ़ीचर इंजीनियरिंग, ट्रेनिंग और मूल्यांकन; Logistic Regression, Random Forest, XGBoost और MLP की 6 मेट्रिक्स पर तुलना।</span></li>
+          <li><span class="en">Built debt-to-income, EMI-to-income and LTV-category features, and <strong>excluded a target-derived feature</strong> that would have leaked the answer into the model.</span><span class="hi">Debt-to-income, EMI-to-income और LTV-कैटेगरी फ़ीचर बनाए, और एक <strong>टारगेट-व्युत्पन्न फ़ीचर हटाया</strong> जो मॉडल में उत्तर लीक कर देता।</span></li>
+          <li><span class="en">Logistic Regression won on the metrics that mattered; the dashboard serves executive, risk-manager, operational and single-loan views, each backed by SHAP.</span><span class="hi">ज़रूरी मेट्रिक्स पर Logistic Regression सर्वश्रेष्ठ रहा; डैशबोर्ड में एग्ज़िक्यूटिव, रिस्क मैनेजर, ऑपरेशनल और सिंगल-लोन व्यू हैं, हर एक SHAP पर आधारित।</span></li>
+        </ul>
+        <p class="note"><span class="en">Academic prototype built on synthetic data.</span><span class="hi">सिंथेटिक डेटा पर बना शैक्षणिक प्रोटोटाइप।</span></p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">Computer vision · Agentic AI</span><span class="hi">कंप्यूटर विज़न · एजेंटिक AI</span></p>
+      <h3>AgriVision Agent — Crop Disease Diagnosis</h3>
+      <ul class="tags"><li>TensorFlow</li><li>MobileNetV2</li><li>LangGraph</li><li>FAISS</li><li>Flutter</li></ul>
+      <p class="desc"><span class="en">Leaf-disease detection across six crops, paired with a RAG agent that writes grounded treatment plans in English and Hindi — and runs offline on Android.</span><span class="hi">छह फ़सलों में पत्ती-रोग की पहचान, और एक RAG एजेंट जो हिंदी व अंग्रेज़ी में प्रामाणिक उपचार योजना बनाता है — Android पर ऑफ़लाइन भी चलता है।</span></p>
+      <ul class="metrics"><li>Crops <b>6</b></li><li>LLM providers <b>3</b></li><li>Languages <b>2</b></li><li>Mode <b>offline</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d3" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://github.com/Vaibhav007-star/AgriVision-Agent" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d3">
+        <ul>
+          <li><span class="en">MobileNetV2 transfer learning classifies disease across <strong>tomato, potato, corn, apple, grape and pepper</strong>, with CLAHE preprocessing, confidence gating and Grad-CAM heatmaps.</span><span class="hi">MobileNetV2 ट्रांसफ़र लर्निंग <strong>टमाटर, आलू, मक्का, सेब, अंगूर और मिर्च</strong> में रोग पहचानता है; CLAHE प्रीप्रोसेसिंग, कॉन्फ़िडेंस गेटिंग और Grad-CAM हीटमैप के साथ।</span></li>
+          <li><span class="en">A <strong>LangGraph agent with FAISS-based RAG</strong> and a weather tool writes organic and chemical treatment plans, with connectors for Groq, Gemini and Ollama.</span><span class="hi"><strong>FAISS-आधारित RAG वाला LangGraph एजेंट</strong> और मौसम टूल जैविक व रासायनिक उपचार योजना बनाते हैं; Groq, Gemini और Ollama कनेक्टर उपलब्ध।</span></li>
+          <li><span class="en">Web app with SQLite audit logging plus an <strong>offline Flutter + TensorFlow Lite Android app</strong>, backed by a pytest suite.</span><span class="hi">SQLite ऑडिट लॉगिंग वाला वेब ऐप और <strong>ऑफ़लाइन Flutter + TensorFlow Lite Android ऐप</strong>, pytest सूट के साथ।</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">Multimodal Healthcare AI</span><span class="hi">मल्टीमॉडल हेल्थकेयर AI</span></p>
+      <h3>Clinical Copilot — Multimodal Healthcare AI</h3>
+      <ul class="tags"><li>PyTorch</li><li>DenseNet121</li><li>Grad-CAM</li><li>FAISS</li><li>FastAPI</li></ul>
+      <p class="desc"><span class="en">Clinical decision-support workspace combining Chest X-Ray screening, calibrated cardiovascular risk prediction, counterfactual simulator, and guidelines RAG.</span><span class="hi">चेस्ट एक्स-रे स्क्रीनिंग, कैलिब्रेटेड हृदय-जोखिम मॉडल, काउंटरफ़ैक्चुअल सिम्युलेटर और गाइडलाइंस RAG को जोड़ने वाला क्लिनिकल असिस्टेंट।</span></p>
+      <ul class="metrics"><li>ROC-AUC <b>92.7%</b></li><li>Cohort <b>918</b></li><li>Scores <b>4</b></li><li>Standard <b>FHIR R4</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d4" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://clinical-copilot-healthcare-ai.vercel.app" target="_blank" rel="noopener">Live Demo →</a>
+        <a href="https://github.com/Vaibhav007-star/Clinical-Copilot-Multimodal-Healthcare-AI" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d4">
+        <ul>
+          <li><span class="en"><strong>Module A (Medical Imaging):</strong> Frontal CXR screening with DenseNet121, multi-pathology confidence scoring, Grad-CAM saliency maps, and DICOM-style radiological windowing.</span><span class="hi"><strong>मॉड्यूल A (मेडिकल इमेजिंग):</strong> DenseNet121 के साथ CXR स्क्रीनिंग, Grad-CAM हीटमैप और DICOM-स्टाइल विंडोइंग।</span></li>
+          <li><span class="en"><strong>Module B (Patient Risk):</strong> Calibrated gradient boosting trained on the Kaggle 918-patient Heart Failure cohort achieving <strong>92.7% Test ROC-AUC</strong>, plus ARR/RRR/NNT counterfactuals.</span><span class="hi"><strong>मॉड्यूल B (रोगी जोखिम):</strong> Kaggle 918-रोगी डेटासेट पर <strong>92.7% Test ROC-AUC</strong> और इंटरैक्टिव ARR/RRR/NNT सिम्युलेटर।</span></li>
+          <li><span class="en"><strong>Module C (Guidelines RAG &amp; FHIR):</strong> FAISS semantic search over AHA/ACC &amp; ATS/IDSA guidelines with citation tracing, contraindication checks, and HL7 FHIR R4 bundle export.</span><span class="hi"><strong>मॉड्यूल C (गाइडलाइंस RAG और FHIR):</strong> AHA/ACC व ATS/IDSA गाइडलाइंस पर FAISS सर्च, कॉन्ट्राइंडिकेशन जाँच और HL7 FHIR R4 एक्सपोर्ट।</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">FinTech ML · Graph Analytics</span><span class="hi">फ़िनटेक ML · ग्राफ़ एनालिटिक्स</span></p>
+      <h3>Real-Time Fraud Detection Intelligence Platform</h3>
+      <ul class="tags"><li>FastAPI</li><li>XGBoost</li><li>Graph Analytics</li><li>SHAP</li><li>React</li></ul>
+      <p class="desc"><span class="en">Real-time financial fraud detection and investigation console with 24 streaming velocity features, mule-ring graph topology, and a 6-page analyst UI.</span><span class="hi">24 स्ट्रीमिंग वेलोसिटी फ़ीचर, ग्राफ़ फ़्रॉड टोपोलॉजी और 6-पेज एनालिस्ट कंसोल वाला रीयल-टाइम फ़्रॉड डिटेक्शन प्लेटफ़ॉर्म।</span></p>
+      <ul class="metrics"><li>ROC-AUC <b>0.981</b></li><li>PR-AUC <b>0.783</b></li><li>Dataset <b>284k</b></li><li>Tests <b>23</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d5" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://vaibhav007-star.github.io/Real-Time-Fraud-Detection-Intelligence-Platform/" target="_blank" rel="noopener">Live Demo →</a>
+        <a href="https://github.com/Vaibhav007-star/Real-Time-Fraud-Detection-Intelligence-Platform" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d5">
+        <ul>
+          <li><span class="en">Benchmarked chronologically (80/20 out-of-time split) on <strong>284,807 Kaggle European cardholder transactions</strong> (0.17% fraud rate) with zero temporal leakage.</span><span class="hi"><strong>2,84,807 Kaggle लेनदेन</strong> (0.17% फ़्रॉड दर) पर क्रोनोलॉजिकल 80/20 स्प्लिट के साथ बिना डेटा लीकेज के मूल्यांकन।</span></li>
+          <li><span class="en">Cost-sensitive XGBoost achieved <strong>0.9811 ROC-AUC, 0.7834 PR-AUC, and +$3,563.21 net savings</strong> after modeling customer friction and chargeback penalties.</span><span class="hi">कॉस्ट-सेंसिटिव XGBoost ने <strong>0.9811 ROC-AUC, 0.7834 PR-AUC और +$3,563.21 नेट बचत</strong> हासिल की।</span></li>
+          <li><span class="en">Combines supervised ML, circular money-mule graph detection, WebSocket live alerts, and 24-feature SHAP attribution.</span><span class="hi">सुपरवाइज़्ड ML, मनी-म्यूल ग्राफ़ डिटेक्शन, WebSocket अलर्ट और 24-फ़ीचर SHAP व्याख्या का संयोजन।</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="kind"><span class="en">Industrial Computer Vision</span><span class="hi">इंडस्ट्रियल कंप्यूटर विज़न</span></p>
+      <h3>VisionGuard AI — Manufacturing Defect Detection</h3>
+      <ul class="tags"><li>YOLOv8</li><li>ONNX Runtime</li><li>FastAPI</li><li>TypeScript</li><li>SQLite</li></ul>
+      <p class="desc"><span class="en">Production-oriented visual quality inspection platform with multi-backend inference, image-quality gates, and an explicit PASS / FAIL / REVIEW policy engine.</span><span class="hi">मल्टी-बैकएंड इन्फ़रेंस, इमेज-क्वालिटी गेट और PASS / FAIL / REVIEW पॉलिसी इंजन वाला मैन्युफ़ैक्चरिंग डिफ़ेक्ट डिटेक्शन प्लेटफ़ॉर्म।</span></p>
+      <ul class="metrics"><li>Backends <b>3</b></li><li>Input <b>640px</b></li><li>Policy <b>3-tier</b></li><li>Sections <b>6</b></li></ul>
+      <div class="more">
+        <button type="button" data-detail="d6" aria-expanded="false"><span class="en">Learn more</span><span class="hi">और जानें</span></button>
+        <a href="https://frontend-theta-six-81.vercel.app" target="_blank" rel="noopener">Live Demo →</a>
+        <a href="https://github.com/Vaibhav007-star/VisionGuard-AI-Manufacturing-Defect-Detection-Platform" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="detail" id="d6">
+        <ul>
+          <li><span class="en">Supports <strong>ONNX Runtime, Ultralytics YOLO, and TensorRT</strong> adapters with letterbox preprocessing and class-aware NMS.</span><span class="hi">लेटरबॉक्स प्रीप्रोसेसिंग और क्लास-अवेयर NMS के साथ <strong>ONNX Runtime, Ultralytics YOLO और TensorRT</strong> सपोर्ट।</span></li>
+          <li><span class="en">Enforces Laplacian blur, brightness, resolution, and uncertainty band (<code>[0.20, 0.45]</code>) checks before issuing automated PLC/MQTT PASS/FAIL/REVIEW decisions.</span><span class="hi">स्वचालित PASS/FAIL/REVIEW निर्णय से पहले ब्लर, ब्राइटनेस, रिज़ॉल्यूशन और अनिश्चितता बैंड (<code>[0.20, 0.45]</code>) की जाँच।</span></li>
+          <li><span class="en">Includes anti-leakage YOLO dataset validation (MD5 duplicate &amp; cross-split checks) and a 6-section React + TypeScript operator dashboard.</span><span class="hi">एंटी-लीकेज YOLO डेटासेट वैलिडेशन और 6-सेक्शन React + TypeScript ऑपरेटर डैशबोर्ड।</span></li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="subhead reveal">
+    <h3><span class="en">All Degree &amp; GitHub Projects</span><span class="hi">सभी डिग्री और GitHub प्रोजेक्ट्स</span></h3>
+    <p><span class="en">45 more B.Sc. Data Science &amp; AI repositories from <a href="https://github.com/Vaibhav007-star?tab=repositories" target="_blank" rel="noopener">github.com/Vaibhav007-star</a> — filter by domain.</span><span class="hi"><a href="https://github.com/Vaibhav007-star?tab=repositories" target="_blank" rel="noopener">github.com/Vaibhav007-star</a> से 45 और B.Sc. डेटा साइंस व AI प्रोजेक्ट्स — क्षेत्र के अनुसार फ़िल्टर करें।</span></p>
+  </div>
+  <div class="proj-filters reveal" id="projFilters" role="group" aria-label="Filter degree projects"></div>
+  <div class="archive-grid reveal" id="archiveGrid"></div>
+</div></section>
+
+<style>
+.tl{max-width:760px;margin:0 auto;list-style:none;padding:0 0 0 26px;border-left:1px solid var(--line)}
+.tl>li{position:relative;padding-bottom:38px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-32px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl .when{font-family:var(--mono);font-size:.76rem;color:var(--teal);letter-spacing:.06em}
+.tl h3{font-size:1.1rem;margin:7px 0 2px}
+.tl .org{color:var(--muted);font-size:.92rem;margin:0 0 12px;font-family:var(--mono)}
+.tl ul{margin:0;padding-left:19px;color:var(--muted);font-size:.94rem}
+.tl ul li{padding-bottom:8px}
+.tl ul li::before{display:none}
+.tl ul strong{color:var(--text);font-weight:500}
+.edu{max-width:760px;margin:36px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.edu h3{font-size:1.05rem;margin-bottom:4px}
+.edu .inst{color:var(--muted);font-size:.92rem;margin:0 0 14px;font-family:var(--mono)}
+.edu dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:.9rem}
+.edu dt{color:var(--muted)}
+.edu dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+</style>
+<section id="experience"><div class="wrap">
+  <h2 class="h2 reveal"><span class="en">Experience &amp; education</span><span class="hi">अनुभव और शिक्षा</span></h2>
+  <p class="sub reveal"><span class="en">Two internships, both ending in something that shipped.</span><span class="hi">दो इंटर्नशिप, दोनों से एक चलने वाला प्रोडक्ट निकला।</span></p>
+  <ol class="tl reveal">
+    <li>
+      <span class="when">May 2026 – Jul 2026</span>
+      <h3><span class="en">Data Analyst Intern (Project Participant)</span><span class="hi">डेटा एनालिस्ट इंटर्न (प्रोजेक्ट प्रतिभागी)</span></h3>
+      <p class="org">Sammaan Capital Limited · Gurugram, Haryana</p>
+      <ul>
+        <li><span class="en">Delivered <strong>Predictive Mortgage Credit Risk &amp; Loan Portfolio Performance Analytics</strong>: analysed historical loan data for borrower-behaviour and default-risk trends.</span><span class="hi"><strong>Predictive Mortgage Credit Risk &amp; Loan Portfolio Performance Analytics</strong> प्रोजेक्ट पूरा किया: ऐतिहासिक लोन डेटा से उधारकर्ता-व्यवहार और डिफ़ॉल्ट-जोखिम के रुझान निकाले।</span></li>
+        <li><span class="en">Engineered debt-to-income, EMI-to-income and LTV-category risk features; compared models on ROC-AUC, precision, recall and F1.</span><span class="hi">Debt-to-income, EMI-to-income और LTV-कैटेगरी जोखिम फ़ीचर बनाए; ROC-AUC, precision, recall और F1 पर मॉडलों की तुलना की।</span></li>
+        <li><span class="en">Built risk visualisation dashboards for non-technical reviewers.</span><span class="hi">ग़ैर-तकनीकी समीक्षकों के लिए रिस्क विज़ुअलाइज़ेशन डैशबोर्ड बनाए।</span></li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">May 2025 · 1 month</span>
+      <h3><span class="en">Data Science &amp; Analytics Intern</span><span class="hi">डेटा साइंस और एनालिटिक्स इंटर्न</span></h3>
+      <p class="org">Future Interns · Remote</p>
+      <ul>
+        <li><span class="en">Data cleaning, EDA and machine learning in Python across three deliverables.</span><span class="hi">तीन डिलिवरेबल्स में Python से डेटा क्लीनिंग, EDA और मशीन लर्निंग।</span></li>
+        <li><span class="en">Built a <strong>customer-support sentiment and resolution-trend dashboard</strong> (NLTK/TextBlob, Streamlit), a social-media sentiment app and a KPI-based road-accident dashboard.</span><span class="hi"><strong>कस्टमर-सपोर्ट सेंटिमेंट और रिज़ॉल्यूशन-ट्रेंड डैशबोर्ड</strong> (NLTK/TextBlob, Streamlit), सोशल-मीडिया सेंटिमेंट ऐप और KPI-आधारित सड़क-दुर्घटना डैशबोर्ड बनाया।</span></li>
+      </ul>
+    </li>
+  </ol>
+  <div class="edu reveal">
+    <h3>B.Sc. Data Science &amp; Artificial Intelligence</h3>
+    <p class="inst">Christ (Deemed to be University), Delhi NCR</p>
+    <dl>
+      <dt><span class="en">Duration</span><span class="hi">अवधि</span></dt><dd>2024 – 2027</dd>
+      <dt>CGPA</dt><dd>7.0 / 10</dd>
+      <dt><span class="en">Class XII (CBSE, PCM)</span><span class="hi">कक्षा 12 (CBSE, PCM)</span></dt><dd>80%</dd>
+      <dt><span class="en">Class X (CBSE)</span><span class="hi">कक्षा 10 (CBSE)</span></dt><dd>85%</dd>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cert:hover{border-color:var(--teal)}
+.cert .shot{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:8px}
+.cert .shot img{max-height:100%;object-fit:contain}
+.cert figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.cert .name{font-weight:600;font-size:.95rem;line-height:1.3}
+.cert .issuer{font-size:.8rem;color:var(--muted);font-family:var(--mono)}
+.cert .verify{font-family:var(--mono);font-size:.74rem;margin-top:3px}
+</style>
+<section id="certificates"><div class="wrap">
+  <h2 class="h2 reveal"><span class="en">Certificates</span><span class="hi">प्रमाणपत्र</span></h2>
+  <p class="sub reveal"><span class="en">Seven certificates from Rice University, IBM, Intel and Infosys, each linked to its issuer's verification page.</span><span class="hi">Rice University, IBM, Intel और Infosys से सात प्रमाणपत्र, हर एक अपने जारीकर्ता के सत्यापन पेज से जुड़ा हुआ।</span></p>
+  <div class="certs reveal">
+    <figure class="cert"><div class="shot"><img src="assets/cert-py-essentials.jpg" alt="Coursera certificate: Python Programming Essentials, Rice University" loading="lazy"></div><figcaption><span class="name">Python Programming Essentials</span><span class="issuer">Rice University · Apr 2025</span><span class="verify"><a href="https://coursera.org/verify/R0172M7AVHRT" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-py-representations.jpg" alt="Coursera certificate: Python Data Representations, Rice University" loading="lazy"></div><figcaption><span class="name">Python Data Representations</span><span class="issuer">Rice University · Apr 2025</span><span class="verify"><a href="https://coursera.org/verify/1QWXGZDB9V44" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-py-analysis.jpg" alt="Coursera certificate: Python Data Analysis, Rice University" loading="lazy"></div><figcaption><span class="name">Python Data Analysis</span><span class="issuer">Rice University · Apr 2025</span><span class="verify"><a href="https://coursera.org/verify/ORHTDP7ZYA5K" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-py-visualization.jpg" alt="Coursera certificate: Python Data Visualization, Rice University" loading="lazy"></div><figcaption><span class="name">Python Data Visualization</span><span class="issuer">Rice University · May 2025</span><span class="verify"><a href="https://coursera.org/verify/OGWJ90MTVQ6D" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-excel-ibm.jpg" alt="Coursera certificate: Excel Basics for Data Analysis, IBM" loading="lazy"></div><figcaption><span class="name">Excel Basics for Data Analysis</span><span class="issuer">IBM · May 2025</span><span class="verify"><a href="https://coursera.org/verify/WJPATSKHK48S" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-genai-intel.jpg" alt="Certificate of completion: Generative AI, Intel Unnati Program" loading="lazy"></div><figcaption><span class="name">Generative AI (VIUP122)</span><span class="issuer">Intel Unnati · 2025–26</span></figcaption></figure>
+    <figure class="cert"><div class="shot"><img src="assets/cert-c-infosys.jpg" alt="Course completion certificate: C Programming, Infosys Springboard" loading="lazy"></div><figcaption><span class="name">C Programming Course</span><span class="issuer">Infosys Springboard · Jul 2024</span><span class="verify"><a href="https://verify.onwingspan.com" target="_blank" rel="noopener">Verify →</a></span></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.cta{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(30px,6vw,56px)}
+.cta h2{font-size:clamp(1.6rem,4.5vw,2.2rem);letter-spacing:-.02em;margin-bottom:10px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 26px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.88rem;font-weight:500;padding:13px 24px;border-radius:11px;text-decoration:none;background:var(--teal);color:#04171A;border:1px solid var(--teal)}
+.btn:hover{background:var(--teal-lift);border-color:var(--teal-lift)}
+.contactgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:34px auto 0;max-width:760px;list-style:none;padding:0;text-align:left}
+.contactgrid a{display:block;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:15px 17px;text-decoration:none;color:var(--text)}
+.contactgrid a:hover{border-color:var(--teal)}
+.contactgrid .lbl{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
+.contactgrid .val{font-size:.92rem;word-break:break-all}
+footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;text-align:center;font-family:var(--mono)}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="cta reveal">
+    <h2><span class="en">Have a role or project in mind?</span><span class="hi">कोई भूमिका या प्रोजेक्ट मन में है?</span></h2>
+    <p><span class="en">Open to paid 3+ month Data Science, AI or Analytics internships in Delhi NCR. Email is fastest — I reply the same day.</span><span class="hi">दिल्ली NCR में 3+ महीने की सवेतन डेटा साइंस, AI या एनालिटिक्स इंटर्नशिप के लिए उपलब्ध। ईमेल सबसे तेज़ है — मैं उसी दिन जवाब देता हूँ।</span></p>
+    <a class="btn" href="mailto:vaibhavlohchab1@gmail.com"><span class="en">Get in touch</span><span class="hi">संपर्क करें</span> →</a>
+    <ul class="contactgrid">
+      <li><a href="mailto:vaibhavlohchab1@gmail.com"><span class="lbl">Email</span><span class="val">vaibhavlohchab1@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/vaibhav-lohchab-vl/" target="_blank" rel="noopener"><span class="lbl">LinkedIn</span><span class="val">vaibhav-lohchab-vl</span></a></li>
+      <li><a href="https://github.com/Vaibhav007-star" target="_blank" rel="noopener"><span class="lbl">GitHub</span><span class="val">Vaibhav007-star</span></a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Vaibhav Lohchab · Dwarka, New Delhi</div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  /* Technology marquee — list duplicated so the loop is seamless */
+  var tech=["Python","SQL","R","C","scikit-learn","XGBoost","LightGBM","TensorFlow","Keras","PyTorch","OpenCV","LangGraph","LangChain","FAISS","RAG","SHAP","Grad-CAM","Pandas","NumPy","Matplotlib","Seaborn","Plotly","Streamlit","FastAPI","SQLite","Docker","pytest","Git","Jupyter"];
+  var key={"Python":1,"TensorFlow":1,"LangGraph":1,"SHAP":1,"Streamlit":1,"Docker":1};
+  var track=document.getElementById('track'),html='';
+  for(var pass=0;pass<2;pass++){for(var i=0;i<tech.length;i++){html+='<span class="chip'+(key[tech[i]]?' key':'')+'" aria-hidden="'+(pass?'true':'false')+'">'+tech[i]+'</span>';}}
+  track.innerHTML=html;
+
+  /* Reveal on scroll, with a timed fallback so nothing can stay hidden */
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  function showAll(){items.forEach(function(el){el.classList.add('in');});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    items.forEach(function(el){io.observe(el);});
+    setTimeout(showAll,2200);
+  }else{showAll();}
+
+  /* Section rail + anchor-bar highlighting */
+  var ids=['top','skills','projects','experience','certificates','contact'];
+  var labels={top:'Top',skills:'Skills',projects:'Projects',experience:'Experience',certificates:'Certificates',contact:'Contact'};
+  var rail=document.getElementById('rail');
+  ids.forEach(function(id){
+    var b=document.createElement('button');
+    b.type='button';b.dataset.target=id;b.title=labels[id];b.setAttribute('aria-label',labels[id]);
+    b.addEventListener('click',function(){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth'});});
+    rail.appendChild(b);
+  });
+  rail.removeAttribute('aria-hidden');
+  var railBtns=[].slice.call(rail.children);
+  var anchors=[].slice.call(document.querySelectorAll('.anchorbar a'));
+  function mark(){
+    var best=ids[0],line=window.innerHeight*0.35;
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)best=id;});
+    railBtns.forEach(function(b){b.setAttribute('aria-current',b.dataset.target===best?'true':'false');});
+    anchors.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+best?'true':'false');});
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){mark();ticking=false;});}},{passive:true});
+  mark();
+
+  /* Project card expand / collapse */
+  document.querySelectorAll('[data-detail]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.dataset.detail);
+      var open=panel.getAttribute('data-open')==='true';
+      panel.setAttribute('data-open',open?'false':'true');
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      btn.querySelector('.en').textContent=open?'Learn more':'Show less';
+      btn.querySelector('.hi').textContent=open?'और जानें':'कम दिखाएँ';
+    });
+  });
+
+  /* Degree & GitHub Projects Archive */
+  var GH='https://github.com/Vaibhav007-star/';
+  var CATS=[
+    {id:'all',en:'All',hi:'सभी'},
+    {id:'ml',en:'ML, Risk & RecSys',hi:'ML, रिस्क और RecSys'},
+    {id:'health',en:'Healthcare & Bio AI',hi:'हेल्थकेयर और बायो AI'},
+    {id:'cv',en:'Vision & Deep Learning',hi:'विज़न और डीप लर्निंग'},
+    {id:'agent',en:'Agentic AI & NLP',hi:'एजेंटिक AI और NLP'},
+    {id:'bi',en:'Data Analytics & BI',hi:'डेटा एनालिटिक्स और BI'},
+    {id:'labs',en:'Coursework & Labs',hi:'कोर्सवर्क और लैब्स'}
+  ];
+  var DEGREE_PROJECTS=[
+    {c:'health',t:'SmartTriage AI',l:'TypeScript',d:'Emergency Room clinical decision-support system predicting ICU admission risk from early vital signs with automated briefing reports.',u:'Smarttriage_ai',demo:'https://smarttriageai.vercel.app'},
+    {c:'health',t:'Chest X-Ray Pneumonia Detector',l:'Python',d:'Deep learning pneumonia detection on chest X-rays with Grad-CAM visual explainability, PyTorch, and Streamlit diagnostic UI.',u:'Chest-X-Ray-Pneumonia-Detector-with-Explainability'},
+    {c:'health',t:'FlavorGen AI',l:'TypeScript',d:'AI Flavor & Fragrance Synthesis Platform combining multimodal chemoinformatics, olfaction ML, and IoT E-Nose integration.',u:'FlavorGen-AI',demo:'https://flavorgen-ai.vercel.app'},
+
+    {c:'ml',t:'RecoSphere AI — Two-Tower Recommender',l:'Python',d:'Two-Tower neural recommendation platform trained on Retailrocket (2.75M events, 417k items) with PyTorch, MMR diversification, and A/B simulator.',u:'RecoSphere-AI-Two-Tower-Recommendation-Platform',demo:'https://recosphere-ai.vercel.app'},
+    {c:'ml',t:'Dynamic B2B Pricing & Demand Engine',l:'Python',d:'End-to-end B2B dynamic pricing and wholesale demand forecasting engine with margin guardrails and profit optimization.',u:'Dynamic-B2B-E-Commerce-Pricing-Demand-Optimization-Engine',demo:'https://dynamic-b2b-pricing-engine.vercel.app'},
+    {c:'ml',t:'Supply Chain Risk & Predictive Maintenance Twin',l:'Python',d:'BCG X Digital Twin platform for supply chain risk & predictive maintenance with prescriptive optimization and XAI root-cause attribution.',u:'Supply-Chain-Risk-Predictive-Maintenance-Twin',demo:'https://supply-chain-risk-predictive-mainte.vercel.app'},
+    {c:'ml',t:'Supply Chain Risk Control Tower',l:'HTML',d:'E-commerce delivery delay & supply chain risk predictor with calibrated probabilities, SHAP attribution, FastAPI, and Streamlit.',u:'supply-chain-risk-control-tower',demo:'https://supply-chain-risk-control-tower.vercel.app'},
+    {c:'ml',t:'Land Acquisition Delay Predictor (SIH26017)',l:'TypeScript',d:'Smart India Hackathon predictive analytics platform for early detection of land acquisition bottlenecks and delays.',u:'Predictive-Analytics-System-for-Early-Detection-of-Land-Acquisition-Delays',demo:'https://predictive-analytics-system-for-ear.vercel.app'},
+    {c:'ml',t:'Econometric Variance & Serial Correlation Diagnostics',l:'Python',d:'Econometric diagnostics and remedies for heteroscedasticity (non-constant variance) and autocorrelation in regression models.',u:'Non-constant-Variance-and-Serial-Correlation-Diagnostics-and-Remedies'},
+    {c:'ml',t:'Titanic Survival Predictor',l:'Jupyter',d:'End-to-end Titanic survival prediction pipeline using Scikit-learn, EDA, feature engineering, and model evaluation.',u:'titanic-survival-predictor'},
+
+    {c:'cv',t:'FIRECAST AI — Deep Wildfire Forecasting',l:'Python',d:'Deep wildfire progression and intensity forecasting system using PyTorch, spatio-temporal deep learning, and satellite imagery.',u:'Deep-Wildfire-Progression-Intensity-Forecasting'},
+    {c:'cv',t:'Urban Heat Island Mitigation Platform',l:'Python',d:'AI-powered Urban Heat Island mitigation platform using semantic segmentation and deep learning regression for microclimate intervention.',u:'Urban-Heat-Islands'},
+    {c:'cv',t:'Watermark Remover AI',l:'Python',d:'Automatic watermark detection and removal powered by YOLOv8 object detection, PyTorch, and OpenCV inpainting with GPU acceleration.',u:'watermark-remover-ai'},
+    {c:'cv',t:'AI Face Recognition Attendance System',l:'HTML',d:'Computer vision attendance system using OpenCV face encodings, live webcam capture, Tkinter GUI, and CSV logging.',u:'AI-Attendance-System'},
+    {c:'cv',t:'DCGAN Anime Face Generator',l:'Python',d:'Deep Convolutional GAN (DCGAN) implementation in PyTorch with CUDA acceleration trained on 64x64 Kaggle Anime Face dataset.',u:'CGANs-'},
+
+    {c:'agent',t:'InsightFlow AI — Multi-Agent Data Analyst',l:'Python',d:'Multi-agent NL2SQL, interactive visualization, and BI platform powered by 8 specialized agents, Gemini 2.5 Flash, FastAPI, and React.',u:'InsightFlow-AI-Multi-Agent-Data-Analyst',demo:'https://insightflow-ai-beta-bice.vercel.app'},
+    {c:'agent',t:'Enterprise GenAI Strategy Engine (10-K RAG)',l:'Python',d:'Enterprise RAG intelligence platform analyzing SEC Form 10-K filings and corporate strategy with grounded citations.',u:'Enterprise-GenAI-Strategy-Engine-RAG-Stack-',demo:'https://enterprise-genai-strategy-engine.vercel.app'},
+    {c:'agent',t:'AI-Powered Resume Matcher & Cold Emailer',l:'Python',d:'Human-in-the-loop AI platform evaluating resume-job alignment, extracting structured skills, and drafting grounded cold emails (24/24 tests).',u:'Ai-powered-resume-and-mail'},
+    {c:'agent',t:'HomeMind — Multi-Agent Smart Home AI',l:'Python',d:'Multi-agent AI home management system where autonomous agents collaborate to reason, coordinate routines, and actuate IoT devices.',u:'HomeMind-Multi-Agent-AI-Home-Management-System'},
+    {c:'agent',t:'Personal Expense AI Agent',l:'Jupyter',d:'Personal Expense AI Agent built with Groq function calling, Microsoft Semantic Kernel, Jupyter/Colab, and FastAPI web UI.',u:'personal-expense-ai-agent',demo:'https://personal-expense-ai-agent.vercel.app'},
+    {c:'agent',t:'Sequential LangGraph Content Workflow',l:'Python',d:'Sequential multi-agent workflow using LangGraph & LangChain connecting Editor, Scriptwriter, and Hinglish Translator nodes.',u:'Sequential_langgraph_ai'},
+    {c:'agent',t:'LinkedIn AI News Agent',l:'Python',d:'AI-powered LinkedIn content pipeline collecting AI/ML news via RSS, summarizing insights, and formatting posts with Gemini.',u:'linkedin-ai-agent'},
+    {c:'agent',t:'NLP Email & SMS Spam Classifier',l:'Python',d:'End-to-end NLP spam classifier built with Scikit-learn, NLTK text pre-processing, and TF-IDF feature extraction.',u:'Spam-Classifier'},
+
+    {c:'bi',t:'Social Media Sentiment Dashboard (Future Interns)',l:'Python',d:'Internship project: public opinion, hashtag trends, and sentiment analysis dashboard developed in Python and Streamlit.',u:'INTERNSHIP-FUTURE-DS_01'},
+    {c:'bi',t:'Customer Support Ticket & Sentiment Analytics',l:'Python',d:'Internship project: customer support ticket resolution and sentiment analytics dashboard built with Python, Pandas, and Streamlit.',u:'INTERNSHIP-FUTURE-DS_02'},
+    {c:'bi',t:'Road Accident Exploratory Analytics',l:'Python',d:'Internship project: interactive road accident dashboard identifying crash hotspots, patterns, and risk factors with Streamlit.',u:'INTERNSHIP-FUTURE-DS_03'},
+    {c:'bi',t:'Brokerage Intelligence (NSE Top 100)',l:'Python',d:'Business Intelligence dashboard and visual analytics for stock trading and market activity using Python, SQL, and Tableau Public.',u:'Brokerage-Intelligence'},
+    {c:'bi',t:'Zomato Restaurant BI Case Study',l:'Python',d:'Applied Business Intelligence and Tableau analytics case study analyzing Zomato restaurant discovery, ratings, and sentiment.',u:'Cia-3A-Case-Study-Zomato-Tableau'},
+    {c:'bi',t:'IPL Cricket Analytics & 3D Wagon Wheel',l:'Python',d:'IPL Cricket Analytics combining Python, Pandas, SQLite EDA, and an interactive 3D stadium wagon wheel in Three.js.',u:'ipl-cricket-analytics'},
+    {c:'bi',t:'YouTube Trending Analysis',l:'JavaScript',d:'Creator Studio EDA, YouTube API adapter, and interactive 3D viral terrain visualization.',u:'youtube-trending-analysis'},
+    {c:'bi',t:'Student Performance Analyzer',l:'JavaScript',d:'Pandas EDA, cohort percentile simulator, and 3D academic cluster explorer.',u:'student-performance-analyzer'},
+    {c:'bi',t:'Weather Data Dashboard',l:'JavaScript',d:'Live Open-Meteo API integration with atmospheric UI and 3D weather dome visualization.',u:'weather-data-dashboard'},
+    {c:'bi',t:'Netflix Data Explorer',l:'JavaScript',d:'Editorial cinema studio combining Pandas EDA with an interactive 3D content constellation.',u:'netflix-data-explorer'},
+    {c:'bi',t:'Expense Tracker + Analytics',l:'JavaScript',d:'Python + SQLite CRUD wallet with personal finance analytics and 3D spending vault.',u:'expense-tracker-analytics'},
+    {c:'bi',t:'COVID Data Dashboard',l:'JavaScript',d:'Pandas data cleaning pipeline, clinical telemetry UI, and 3D pandemic globe.',u:'covid-data-dashboard'},
+    {c:'bi',t:'Sales Data Analyzer',l:'JavaScript',d:'SQLite + Pandas BI dashboard with executive KPIs and 3D revenue matrix.',u:'sales-data-analyzer'},
+
+    {c:'labs',t:'BDA403-6N — Agentic AI Coursework (Labs 1–4)',l:'Python',d:'B.Sc. DS & AI lab suite: Custom GPT personas, OpenAI Chat Completions, FastAPI Data Science API, and Semantic Kernel chains.',u:'BDA403-6N-Agentic-AI'},
+    {c:'labs',t:'Lab 3 — Crop Yield & Soil Analytics FastAPI',l:'Jupyter',d:'RESTful data-science microservice using FastAPI, Pandas, and Pydantic for crop yield stats, soil health scoring, and outlier detection.',u:'Lab03-FastAPI-DataScience'},
+    {c:'labs',t:'Lab 4 — Semantic Kernel Function Chains',l:'Python',d:'Microsoft Semantic Kernel wrapper with @kernel_function plugins and sequential chains for retail sales intelligence.',u:'Lab04-SemanticKernel-FunctionChains'},
+    {c:'labs',t:'ANN & Deep Learning Coursework (Labs 1–7)',l:'Jupyter',d:'Consolidated practical repository for Artificial Neural Networks and Deep Learning labs using PyTorch, TensorFlow/Keras, and NumPy.',u:'Artificial-Neural-Networks-and-Deep-Learning-Labs'},
+    {c:'labs',t:'AgriSense — Smart Agriculture AI Agent (LCA-1)',l:'Python',d:'Goal-oriented Smart Agriculture AI agent with multi-prompt experiments (Zero-Shot, Role-Based, Structured) and web dashboard.',u:'agrisense-agentic-ai-lca1'},
+    {c:'labs',t:'AgriSense Software Process Storyboard (CIA-I)',l:'HTML',d:'Single-page A3 hybrid software process storyboard for AgriSense: Smart Crop & Mandi Advisory App.',u:'agrisense-software-process-storyboard',demo:'https://agrisense-hybrid-storyboard.vercel.app'},
+    {c:'labs',t:'KrishiRent — IEEE SRS & UML Modeling (BDA402-6N)',l:'JavaScript',d:'Shared Farm Equipment & Tractor Rental System featuring IEEE SRS, UML use-case modeling, QFD, and requirements elicitation.',u:'KrishiRent-Shared-Farm-Equipment-Rental',demo:'https://krishirent-demo.vercel.app'},
+    {c:'labs',t:'Graph Theory Unit 1 — Interactive E-Content',l:'HTML',d:'Interactive educational platform for Discrete Mathematics & Graph Theory (Unit 1) with visual demos, quizzes, and animations.',u:'Graph-Theory-Unit-1-e-content-website',demo:'https://graph-theroy-cia-1a.netlify.app'},
+    {c:'labs',t:'Inside An AI’s Mind — Graph Theory & Neural Nets',l:'JavaScript',d:'Interactive web artifact modeling AI knowledge representation and neural concept networks through Graph Theory.',u:'Inside-An-AI-s-Mind'}
+  ];
+  var catMap={};CATS.forEach(function(x){catMap[x.id]=x;});
+  var filtersEl=document.getElementById('projFilters'),gridEl=document.getElementById('archiveGrid'),activeCat='all';
+  function renderFilters(){
+    filtersEl.innerHTML=CATS.map(function(c){
+      var n=c.id==='all'?DEGREE_PROJECTS.length:DEGREE_PROJECTS.filter(function(p){return p.c===c.id;}).length;
+      return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===activeCat?'true':'false')+'"><span class="en">'+c.en+'</span><span class="hi">'+c.hi+'</span> ('+n+')</button>';
+    }).join('');
+    filtersEl.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){activeCat=b.dataset.cat;renderFilters();renderArchive();});
+    });
+  }
+  function renderArchive(){
+    var list=activeCat==='all'?DEGREE_PROJECTS:DEGREE_PROJECTS.filter(function(p){return p.c===activeCat;});
+    gridEl.innerHTML=list.map(function(p){
+      var cat=catMap[p.c];
+      return '<article class="acard"><div class="atop"><span class="acat"><span class="en">'+cat.en+'</span><span class="hi">'+cat.hi+'</span></span><span class="alang">'+p.l+'</span></div><h4>'+p.t+'</h4><p>'+p.d+'</p><div class="alinks">'+(p.demo?'<a class="demo" href="'+p.demo+'" target="_blank" rel="noopener">Live Demo →</a>':'')+'<a href="'+GH+p.u+'" target="_blank" rel="noopener">GitHub →</a></div></article>';
+    }).join('');
+  }
+  renderFilters();renderArchive();
+
+  /* Language switch — remembered in this browser only */
+  var enBtn=document.getElementById('langEn'),hiBtn=document.getElementById('langHi');
+  function setLang(lang){
+    document.body.setAttribute('data-lang',lang);
+    document.documentElement.setAttribute('lang',lang==='hi'?'hi':'en');
+    enBtn.setAttribute('aria-pressed',lang==='en'?'true':'false');
+    hiBtn.setAttribute('aria-pressed',lang==='hi'?'true':'false');
+    try{localStorage.setItem('vl-lang',lang);}catch(e){}
+  }
+  enBtn.addEventListener('click',function(){setLang('en');});
+  hiBtn.addEventListener('click',function(){setLang('hi');});
+  try{var saved=localStorage.getItem('vl-lang');if(saved==='hi')setLang('hi');}catch(e){}
+})();
+</script>
+
+</body>
+</html>
